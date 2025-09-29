@@ -1,0 +1,190 @@
+/* Base styles */
+:root {
+  --editor-font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --editor-font-size: 16px;
+  --editor-line-height: 1.6;
+  --editor-color: #333;
+  --editor-bg: #fff;
+  --editor-border: #e9ecef;
+  --editor-radius: 8px;
+  --editor-padding: 1rem;
+  --editor-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --primary-color: #4c6ef5;
+  --hover-color: #3b5bdb;
+  --success-color: #40c057;
+  --danger-color: #fa5252;
+  --warning-color: #fab005;
+  --text-muted: #6c757d;
+}
+
+/* Dark theme */
+[data-mantine-color-scheme='dark'] {
+  --editor-color: #e9ecef;
+  --editor-bg: #1a1b1e;
+  --editor-border: #373a40;
+  --editor-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --text-muted: #adb5bd;
+}
+
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--editor-font-family);
+  color: var(--editor-color);
+  background-color: var(--editor-bg);
+  line-height: var(--editor-line-height);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Editor styles */
+.ProseMirror {
+  min-height: 300px;
+  padding: var(--editor-padding);
+  outline: none;
+  font-size: var(--editor-font-size);
+  line-height: var(--editor-line-height);
+}
+
+.ProseMirror p {
+  margin-bottom: 1em;
+}
+
+.ProseMirror h1,
+.ProseMirror h2,
+.ProseMirror h3,
+.ProseMirror h4,
+.ProseMirror h5,
+.ProseMirror h6 {
+  margin: 1.5em 0 0.5em;
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+.ProseMirror h1 { font-size: 2em; }
+.ProseMirror h2 { font-size: 1.5em; }
+.ProseMirror h3 { font-size: 1.25em; }
+.ProseMirror h4 { font-size: 1.1em; }
+.ProseMirror h5 { font-size: 1em; }
+.ProseMirror h6 { font-size: 0.875em; }
+
+.ProseMirror ul,
+.ProseMirror ol {
+  padding-left: 1.5em;
+  margin-bottom: 1em;
+}
+
+.ProseMirror blockquote {
+  padding-left: 1em;
+  border-left: 3px solid var(--editor-border);
+  margin: 1em 0;
+  color: var(--text-muted);
+}
+
+.ProseMirror pre {
+  background: var(--editor-border);
+  padding: 1em;
+  border-radius: 4px;
+  font-family: 'Fira Code', 'Courier New', monospace;
+  font-size: 0.9em;
+  margin-bottom: 1em;
+  overflow-x: auto;
+}
+
+.ProseMirror code {
+  background: var(--editor-border);
+  padding: 0.2em 0.4em;
+  border-radius: 3px;
+  font-family: 'Fira Code', 'Courier New', monospace;
+  font-size: 0.9em;
+}
+
+.ProseMirror img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--editor-radius);
+  margin: 1em 0;
+}
+
+.ProseMirror a {
+  color: var(--primary-color);
+  text-decoration: none;
+  border-bottom: 1px solid var(--primary-color);
+  transition: all 0.2s ease;
+}
+
+.ProseMirror a:hover {
+  color: var(--hover-color);
+  border-bottom-color: var(--hover-color);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--editor-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--editor-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Utility classes */
+.text-ellipsis {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  :root {
+    --editor-font-size: 15px;
+    --editor-padding: 0.75rem;
+  }
+  
+  .ProseMirror {
+    min-height: 200px;
+  }
+}
+
+/* Print styles */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  
+  .print-content, .print-content * {
+    visibility: visible;
+  }
+  
+  .print-content {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+}
